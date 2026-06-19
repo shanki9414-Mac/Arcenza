@@ -59,43 +59,20 @@ interface Navbar1Props {
 
 const Navbar = ({
   logo = {
-    url: "https://www.arcenza.com",
+    url: "/",
     src: "/arcenza-logo.svg",
     alt: "logo",
     title: "Arcenza",
   },
   menu = [
-    { title: "Home", url: "#" },
+    { title: "Home", url: "/" },
     {
       title: "Products",
-      url: "#",
-      items: [
-        {
-          title: "Blog",
-          description: "The latest industry news, updates, and info",
-          icon: <Book className="size-5 shrink-0" />,
-          url: "#",
-        },
-        {
-          title: "Company",
-          description: "Our mission is to innovate and empower the world",
-          icon: <Trees className="size-5 shrink-0" />,
-          url: "#",
-        },
-        {
-          title: "Careers",
-          description: "Browse job listing and discover our workspace",
-          icon: <Sunset className="size-5 shrink-0" />,
-          url: "#",
-        },
-        {
-          title: "Support",
-          description:
-            "Get in touch with our support team or visit our community forums",
-          icon: <Zap className="size-5 shrink-0" />,
-          url: "#",
-        },
-      ],
+      url: "/product",
+    },
+    {
+      title: "White Label",
+      url: "/white-label",
     },
     {
       title: "Resources",
@@ -111,7 +88,7 @@ const Navbar = ({
           title: "Contact Us",
           description: "We are here to help you with any questions you have",
           icon: <Sunset className="size-5 shrink-0" />,
-          url: "#",
+          url: "/contact",
         },
         {
           title: "Status",
@@ -129,7 +106,11 @@ const Navbar = ({
     },
     {
       title: "Pricing",
-      url: "#",
+      url: "/pricing",
+    },
+    {
+      title: "Contact",
+      url: "/contact",
     },
     {
       title: "Blog",
@@ -137,8 +118,8 @@ const Navbar = ({
     },
   ],
   auth = {
-    login: { title: "Login", url: "#" },
-    signup: { title: "Sign up", url: "#" },
+    login: { title: "Login", url: "/login" },
+    signup: { title: "Sign up", url: "/signup" },
   },
   className,
 }: Navbar1Props) => {
@@ -149,16 +130,8 @@ const Navbar = ({
         <nav className="hidden items-center justify-between lg:flex">
           <div className="flex items-center gap-24">
             {/* Logo */}
-            <a href={logo.url} className="flex items-center gap-2">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={logo.src}
-                className="max-h-8 dark:invert"
-                alt={logo.alt}
-              />
-              <span className="text-lg font-semibold tracking-tighter">
-                {logo.title}
-              </span>
+            <a href={logo.url} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+              <ApexLogo />
             </a>
             <div className="flex items-center">
               <NavigationMenu delayDuration={0}>
@@ -183,12 +156,7 @@ const Navbar = ({
           <div className="flex items-center justify-between">
             {/* Logo */}
             <a href={logo.url} className="flex items-center gap-2">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={logo.src}
-                className="max-h-8 dark:invert"
-                alt={logo.alt}
-              />
+              <ApexLogo />
             </a>
             <Sheet>
               <SheetTrigger asChild>
@@ -200,12 +168,7 @@ const Navbar = ({
                 <SheetHeader>
                   <SheetTitle>
                     <a href={logo.url} className="flex items-center gap-2">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={logo.src}
-                        className="max-h-8 dark:invert"
-                        alt={logo.alt}
-                      />
+                      <ApexLogo />
                     </a>
                   </SheetTitle>
                 </SheetHeader>
@@ -286,6 +249,76 @@ const renderMobileMenuItem = (item: MenuItem) => {
     </a>
   );
 };
+
+const ApexLogo = () => (
+  <div className="flex items-center gap-2">
+    <style>{`
+      .loader-svg {
+        display: flex;
+        width: 32px;
+        height: 32px;
+      }
+      .spin {
+        animation: spinDashArray 2s ease-in-out infinite,
+          spin 8s ease-in-out infinite,
+          dashOffset 2s linear infinite;
+        transform-origin: center;
+      }
+      .dash {
+        animation: dashArray 2s ease-in-out infinite,
+          dashOffset 2s linear infinite;
+      }
+      @keyframes dashArray {
+        0% { stroke-dasharray: 0 1 359 0; }
+        50% { stroke-dasharray: 0 359 1 0; }
+        100% { stroke-dasharray: 359 1 0 0; }
+      }
+      @keyframes spinDashArray {
+        0% { stroke-dasharray: 270 90; }
+        50% { stroke-dasharray: 0 360; }
+        100% { stroke-dasharray: 270 90; }
+      }
+      @keyframes dashOffset {
+        0% { stroke-dashoffset: 365; }
+        100% { stroke-dashoffset: 5; }
+      }
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        12.5%, 25% { transform: rotate(270deg); }
+        37.5%, 50% { transform: rotate(540deg); }
+        62.5%, 75% { transform: rotate(810deg); }
+        87.5%, 100% { transform: rotate(1080deg); }
+      }
+    `}</style>
+    <svg viewBox="0 0 100 100" className="loader-svg text-[#a855f7]">
+      <circle
+        cx="50"
+        cy="50"
+        r="40"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="12"
+        strokeLinecap="round"
+        pathLength="360"
+        className="spin"
+      />
+      <circle
+        cx="50"
+        cy="50"
+        r="20"
+        fill="none"
+        stroke="#22d3ee"
+        strokeWidth="12"
+        strokeLinecap="round"
+        pathLength="360"
+        className="dash"
+      />
+    </svg>
+    <span className="text-lg font-bold tracking-tight text-white flex items-center gap-1">
+      Apex<span className="text-transparent bg-clip-text bg-gradient-to-r from-[#a855f7] to-[#22d3ee]">HRMS</span>
+    </span>
+  </div>
+);
 
 const SubMenuLink = ({ item }: { item: MenuItem }) => {
   return (
